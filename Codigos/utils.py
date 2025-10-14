@@ -35,4 +35,12 @@ def verificar_acesso(usuario, senha):
     cur.execute(f"""
     SELECT nome, senha FROM usuarios WHERE nome = '{usuario}'
 """)
+    
+def ler():
+    cur.execute("""SELECT * from usuarios""")
 
+def criar_usuario(nome, senha, id_permissao):
+    sql_insert = """
+    INSERT INTO usuarios (nome, senha, id_permissao) 
+    VALUES (?, ?, ?)
+    """
