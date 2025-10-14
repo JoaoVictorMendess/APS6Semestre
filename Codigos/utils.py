@@ -1,5 +1,6 @@
 import cv2
 import matplotlib.pyplot as plt
+import sqlite3
 
 def save_frame(frame, filename="frame_salvo.jpg"):
     """Salva o frame atual e retorna o nome do arquivo salvo."""
@@ -18,4 +19,20 @@ def show_image(image_path, title="Imagem"):
     plt.axis("off")
     plt.title(title)
     plt.show()
+
+### SQL
+
+con = sqlite3.connect("banco_biometria.sqlite") # cria ou abre o banco
+cur = con.cursor() # cria o cursor (executa comandos SQL)
+
+def verificar_usuario(usuario):
+    cur.execute(f"""
+        SELECT nome FROM usuarios WHERE nome = '{usuario}'
+    """)
+    print(cur.fetchone())
+
+def verificar_acesso(usuario, senha):
+    cur.execute(f"""
+    SELECT nome, senha FROM usuarios WHERE nome = '{usuario}'
+""")
 
