@@ -1,9 +1,9 @@
 import os
-from Codigos.utils import carregar_imagem_sqlite, liberar_acesso
+from utils import carregar_imagem_sqlite, liberar_acesso
 from utils import verificar_acesso, verificar_usuario, criar_usuario, analyze_face_components, captura, verificar_acesso_biometrico
 import sqlite3
 
-con = sqlite3.connect("banco_biometria.sqlite") # cria ou abre o banco
+con = sqlite3.connect("Codigos/banco_biometria.sqlite") # cria ou abre o banco
 cur = con.cursor() # cria o cursor (executa comandos SQL)
 orientações = """
 ** ORIENTAÇÕES **
